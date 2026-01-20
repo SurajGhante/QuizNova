@@ -1,0 +1,128 @@
+{
+  "name": "Knowvia - Interactive Quiz Platform",
+  "short_name": "Knowvia",
+  "description": "Test your knowledge with our interactive quiz platform featuring multiple languages, categories, and difficulty levels.",
+  "version": "1.0.0",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#4F46E5",
+  "theme_color": "#4F46E5",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["education", "games", "entertainment"],
+  "icons": [
+    {
+      "src": "/placeholder.svg?height=72&width=72&text=K",
+      "sizes": "72x72",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/placeholder.svg?height=96&width=96&text=K",
+      "sizes": "96x96",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/placeholder.svg?height=128&width=128&text=K",
+      "sizes": "128x128",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/placeholder.svg?height=144&width=144&text=K",
+      "sizes": "144x144",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/placeholder.svg?height=152&width=152&text=K",
+      "sizes": "152x152",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/placeholder.svg?height=192&width=192&text=K",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/placeholder.svg?height=384&width=384&text=K",
+      "sizes": "384x384",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/placeholder.svg?height=512&width=512&text=K",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/placeholder.svg?height=640&width=360&text=Quiz+Screen",
+      "sizes": "360x640",
+      "type": "image/svg+xml",
+      "form_factor": "narrow",
+      "label": "Quiz interface on mobile"
+    },
+    {
+      "src": "/placeholder.svg?height=800&width=1280&text=Desktop+View",
+      "sizes": "1280x800",
+      "type": "image/svg+xml",
+      "form_factor": "wide",
+      "label": "Desktop quiz experience"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Start New Quiz",
+      "short_name": "New Quiz",
+      "description": "Start a new quiz session",
+      "url": "/?action=start",
+      "icons": [
+        {
+          "src": "/placeholder.svg?height=96&width=96&text=▶",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "View Leaderboard",
+      "short_name": "Leaderboard",
+      "description": "Check your scores and rankings",
+      "url": "/?action=leaderboard",
+      "icons": [
+        {
+          "src": "/placeholder.svg?height=96&width=96&text=🏆",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Review Answers",
+      "short_name": "Review",
+      "description": "Review previous quiz attempts",
+      "url": "/?action=review",
+      "icons": [
+        {
+          "src": "/placeholder.svg?height=96&width=96&text=📋",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "dir": "ltr",
+  "iarc_rating_id": "",
+  "edge_side_panel": {
+    "preferred_width": 400
+  }
+}

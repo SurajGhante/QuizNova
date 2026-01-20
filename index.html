@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizNova - Interactive Quiz Platform</title>
+    <meta name="description" content="Test your knowledge with our interactive quiz platform featuring multiple languages, categories, and difficulty levels.">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4F46E5">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="js/questions.js" as="script">
+    <link rel="preload" href="js/translations.js" as="script">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">K</div>
+            <div class="loading-text">Loading Knowvia...</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="app" style="display: none;">
+        <!-- Header Navigation -->
+        <header class="header">
+            <nav class="nav">
+                <div class="nav-left">
+                    <div class="logo">
+                        <div class="logo-icon">K</div>
+                        <span class="logo-text">Knowvia</span>
+                    </div>
+                </div>
+                
+                <div class="nav-center">
+                    <button class="nav-btn active" data-screen="home" data-translate="nav_home">
+                        <span class="nav-icon">🏠</span>
+                        Home
+                    </button>
+                    <button class="nav-btn" data-screen="leaderboard" data-translate="nav_leaderboard">
+                        <span class="nav-icon">🏆</span>
+                        Leaderboard
+                    </button>
+                    <button class="nav-btn" data-screen="review" data-translate="nav_review">
+                        <span class="nav-icon">📋</span>
+                        Review
+                    </button>
+                </div>
+                
+                <div class="nav-right">
+                    <select id="language-select" class="language-select" aria-label="Select language">
+                        <option value="en">🇺🇸 EN</option>
+                        <option value="hi">🇮🇳 हिं</option>
+                        <option value="fr">🇫🇷 FR</option>
+                    </select>
+                    
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                        <span class="theme-icon">🌙</span>
+                        <span class="theme-text" data-translate="theme_light">Light</span>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Home Screen -->
+            <div id="home-screen" class="screen active">
+                <div class="hero">
+                    <div class="hero-logo">
+                        <div class="hero-icon">K</div>
+                    </div>
+                    <h1 class="hero-title">Knowvia</h1>
+                    <p class="hero-subtitle" data-translate="hero_subtitle">
+                        Test your knowledge with our interactive quiz platform featuring multiple languages, categories, and difficulty levels.
+                    </p>
+                </div>
+
+                <div class="content-grid">
+                    <div class="quiz-settings">
+                        <div class="settings-header">
+                            <span class="settings-icon">⚙️</span>
+                            <h2 data-translate="quiz_settings">Quiz Settings</h2>
+                            <p data-translate="customize_experience">Customize your quiz experience</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="username" data-translate="your_name">Your Name</label>
+                            <input type="text" id="username" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category" data-translate="category">Category</label>
+                            <select id="category">
+                                <option value="all" data-translate="all_categories">All Categories</option>
+                                <option value="general" data-translate="general_knowledge">General Knowledge</option>
+                                <option value="science" data-translate="science">Science</option>
+                                <option value="history" data-translate="history">History</option>
+                                <option value="geography" data-translate="geography">Geography</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="difficulty" data-translate="difficulty_level">Difficulty Level</label>
+                            <select id="difficulty">
+                                <option value="easy" data-translate="easy">Easy</option>
+                                <option value="medium" data-translate="medium">Medium</option>
+                                <option value="hard" data-translate="hard">Hard</option>
+                            </select>
+                        </div>
+
+                        <button id="start-quiz" class="start-btn">
+                            <span class="btn-icon">▶️</span>
+                            <span data-translate="start_quiz">Start Quiz</span>
+                        </button>
+
+                        <button id="resume-quiz" class="resume-btn" style="display: none;">
+                            <span class="btn-icon">⏯️</span>
+                            <span data-translate="resume_quiz">Resume Quiz</span>
+                        </button>
+                    </div>
+
+                    <div class="sidebar">
+                        <div class="sidebar-card leaderboard-card">
+                            <div class="card-icon">🏆</div>
+                            <h3 data-translate="view_leaderboard">View Leaderboard</h3>
+                            <p data-translate="see_top_performers">See top performers</p>
+                            <button class="card-btn" data-screen="leaderboard">
+                                <span data-translate="view">View</span>
+                                <span class="btn-arrow">→</span>
+                            </button>
+                        </div>
+
+                        <div class="sidebar-card review-card">
+                            <div class="card-icon">📚</div>
+                            <h3 data-translate="review_mode">Review Mode</h3>
+                            <p data-translate="study_previous">Study previous questions</p>
+                            <button class="card-btn" data-screen="review">
+                                <span data-translate="study">Study</span>
+                                <span class="btn-arrow">→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-icon">🌐</div>
+                        <h3 data-translate="multilingual_support">Multilingual Support</h3>
+                        <p data-translate="available_languages">Available in English, Hindi, and French</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">⏱️</div>
+                        <h3 data-translate="timed_questions">Timed Questions</h3>
+                        <p data-translate="timer_description">15 seconds per question with bonus points</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3 data-translate="detailed_analytics">Detailed Analytics</h3>
+                        <p data-translate="track_performance">Track your performance and progress</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Screen -->
+            <div id="quiz-screen" class="screen">
+                <div class="quiz-header">
+                    <div class="quiz-progress">
+                        <div class="progress-info">
+                            <span id="question-counter">1 / 15</span>
+                            <div class="progress-bar">
+                                <div id="progress-fill" class="progress-fill"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="quiz-timer">
+                            <div class="timer-circle">
+                                <div id="timer-progress" class="timer-progress"></div>
+                                <span id="timer-text" class="timer-text">15</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-controls">
+                        <button id="pause-quiz" class="control-btn">
+                            <span>⏸️</span>
+                            <span data-translate="pause">Pause</span>
+                        </button>
+                        <button id="hint-btn" class="control-btn">
+                            <span>💡</span>
+                            <span data-translate="hint">Hint</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="quiz-content">
+                    <div id="question-image" class="question-image" style="display: none;">
+                        <img id="question-img" src="/placeholder.svg" alt="Question illustration">
+                    </div>
+                    
+                    <div class="question-container">
+                        <h2 id="question-text" class="question-text"></h2>
+                        <div id="options-container" class="options-container"></div>
+                    </div>
+                </div>
+
+                <div class="quiz-footer">
+                    <button id="next-question" class="next-btn" disabled>
+                        <span data-translate="next">Next</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="results-screen" class="screen">
+                <div class="results-container">
+                    <div class="results-header">
+                        <h2 data-translate="quiz_complete">Quiz Complete!</h2>
+                        <div id="results-score" class="results-score"></div>
+                        <div id="results-stars" class="results-stars"></div>
+                    </div>
+
+                    <div id="results-metrics" class="results-metrics"></div>
+
+                    <div class="results-actions">
+                        <button id="review-answers" class="action-btn primary">
+                            <span>📋</span>
+                            <span data-translate="review_answers">Review Answers</span>
+                        </button>
+                        <button id="restart-quiz" class="action-btn secondary">
+                            <span>🔄</span>
+                            <span data-translate="restart">Restart</span>
+                        </button>
+                        <button id="share-results" class="action-btn secondary">
+                            <span>📤</span>
+                            <span data-translate="share">Share</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Screen -->
+            <div id="leaderboard-screen" class="screen">
+                <div class="screen-header">
+                    <h2 data-translate="leaderboard">🏆 Leaderboard</h2>
+                    <p data-translate="top_performers">Top performers across all categories</p>
+                </div>
+
+                <div class="leaderboard-filters">
+                    <select id="leaderboard-category">
+                        <option value="all" data-translate="all_categories">All Categories</option>
+                        <option value="general" data-translate="general_knowledge">General Knowledge</option>
+                        <option value="science" data-translate="science">Science</option>
+                        <option value="history" data-translate="history">History</option>
+                        <option value="geography" data-translate="geography">Geography</option>
+                    </select>
+                    
+                    <select id="leaderboard-timeframe">
+                        <option value="all" data-translate="all_time">All Time</option>
+                        <option value="week" data-translate="this_week">This Week</option>
+                        <option value="month" data-translate="this_month">This Month</option>
+                    </select>
+                </div>
+
+                <div id="leaderboard-list" class="leaderboard-list"></div>
+            </div>
+
+            <!-- Review Screen -->
+            <div id="review-screen" class="screen">
+                <div class="screen-header">
+                    <h2 data-translate="review_answers">📋 Review Answers</h2>
+                    <p data-translate="review_description">Review your previous quiz attempts</p>
+                </div>
+
+                <div id="review-content" class="review-content"></div>
+            </div>
+        </main>
+
+        <!-- Chatbot -->
+        <div id="chatbot" class="chatbot">
+            <button id="chatbot-toggle" class="chatbot-toggle" aria-label="Toggle chatbot">
+                <span class="chatbot-icon">💬</span>
+                <div class="chatbot-badge" id="chatbot-badge">1</div>
+            </button>
+            
+            <div id="chatbot-panel" class="chatbot-panel">
+                <div class="chatbot-header">
+                    <div class="chatbot-avatar">🤖</div>
+                    <div class="chatbot-info">
+                        <h3 data-translate="quiz_assistant">Quiz Assistant</h3>
+                        <span class="chatbot-status" data-translate="online">Online</span>
+                    </div>
+                    <button id="chatbot-close" class="chatbot-close">✕</button>
+                </div>
+                
+                <div id="chatbot-messages" class="chatbot-messages"></div>
+                
+                <div class="chatbot-input">
+                    <input type="text" id="chatbot-input-field" placeholder="Ask for a hint..." data-translate-placeholder="ask_hint">
+                    <button id="chatbot-send" class="chatbot-send">
+                        <span>➤</span>
+                    </button>
+                </div>
+                
+                <div class="chatbot-suggestions">
+                    <button class="suggestion-btn" data-message="Give me a hint">💡 Hint</button>
+                    <button class="suggestion-btn" data-message="How does scoring work?">📊 Scoring</button>
+                    <button class="suggestion-btn" data-message="What are the rules?">📋 Rules</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modals -->
+        <div id="score-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 data-translate="final_score">🎉 Final Score</h2>
+                    <button class="modal-close">✕</button>
+                </div>
+                <div id="score-modal-content" class="modal-body"></div>
+            </div>
+        </div>
+
+        <div id="pause-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 data-translate="quiz_paused">⏸️ Quiz Paused</h2>
+                    <button class="modal-close">✕</button>
+                </div>
+                <div class="modal-body">
+                    <p data-translate="pause_message">Your progress has been saved. You can resume anytime.</p>
+                    <div class="modal-actions">
+                        <button id="resume-from-pause" class="action-btn primary">
+                            <span data-translate="resume">Resume</span>
+                        </button>
+                        <button id="quit-quiz" class="action-btn secondary">
+                            <span data-translate="quit">Quit</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Celebration Canvas -->
+        <canvas id="celebration-canvas" class="celebration-canvas"></canvas>
+
+        <!-- Offline Indicator -->
+        <div id="offline-indicator" class="offline-indicator">
+            <span>📡</span>
+            <span data-translate="offline_mode">Offline Mode</span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/translations.js"></script>
+    <script src="js/questions.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
